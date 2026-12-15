@@ -1,15 +1,15 @@
 ---
-title: "Introduzione"
+title: "Presentazione del corso “Cittadini Attivi, Connessi e in Salute” - Pillola 1 Capitolo 1"
 excerpt: "Cittadini Attivi, Connessi e in Salute - come usare il digitale per la propria salute, principi di active aging."
 date: 2026-09-10
 ---
 
-## Pillola 1
+## Pillola 1 Capitolo 1
 
-Presentazione corso.
+Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 
 ## Video
 
-[Chopin](https://www.youtube.com/watch?v=fFPLd2m51Hk&list=RDfFPLd2m51Hk&start_radio=1)
+[Presentazione del corso “Cittadini Attivi, Connessi e in Salute](https://youtu.be/9FMmrGPJEIM)
 
 
