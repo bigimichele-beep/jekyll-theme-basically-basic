@@ -1,15 +1,15 @@
 ---
-title: "Introduzione 2"
+title: "Pillola 1 Capitolo 2 - Introduzione al concetto di “salute digitale”"
 excerpt: "Cittadini Attivi, Connessi e in Salute - come usare il digitale per la propria salute, principi di active aging."
 date: 2026-09-10
 ---
 
-## Pillola 2
+## Pillola 1 Capitolo 12
 
-Presentazione corso.
+Introduzione al concetto di “salute digitale”.
 
 ## Video
 
-[2cellos](https://www.youtube.com/watch?v=l-9VZZWtMfQ&list=RDl-9VZZWtMfQ&start_radio=1)
+[Introduzione al concetto di “salute digitale”.](https://youtu.be/ClrgvLUxut0)
 
 
