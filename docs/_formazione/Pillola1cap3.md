@@ -1,5 +1,5 @@
 ---
-title: "Pillola 1 Capitolo 3 - Falsi miti sull'uso della tecnologia"
+title: <p style="color:blue">Pillola 1 Capitolo 3 - Falsi miti sull'uso della tecnologia</p>
 excerpt: "Cittadini Attivi, Connessi e in Salute - come usare il digitale per la propria salute, principi di active aging."
 date: 2026-09-10
 ---
