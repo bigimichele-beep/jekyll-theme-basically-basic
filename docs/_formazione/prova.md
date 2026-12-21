@@ -35,7 +35,7 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
   window.onYouTubeIframeAPIReady = function () {
     apiReady = true;
     ytPlayer = new YT.Player('yt-player', {
-      videoId: VIDEO_ID,
+      videoId: https://youtu.be/9FMmrGPJEIM,
       playerVars: {
         autoplay: 0,
         playsinline: 1,
