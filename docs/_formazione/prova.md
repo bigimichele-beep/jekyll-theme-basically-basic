@@ -13,79 +13,49 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 [Presentazione del corso “Cittadini Attivi, Connessi e in Salute](https://youtu.be/9FMmrGPJEIM)
 
 
-<button id="play-yt-fullscreen" type="button">Guarda a schermo intero</button>
+<button id="apri-video" type="button">Guarda a schermo intero</button>
 
-<div id="yt-stage" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:#000; z-index:9999;">
-  <div id="yt-player" style="width:100%; height:100%;"></div>
+<div id="yt-box" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:#000; z-index:99999;">
+  <button id="chiudi-video" type="button" style="position:fixed; top:16px; right:16px; z-index:100000; padding:10px 14px;">Chiudi</button>
+  <iframe
+    id="yt-iframe"
+    src=""
+    style="width:100%; height:100%; border:0;"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
 </div>
 
 <script>
-  const VIDEO_ID = 'ID_VIDEO'; // Sostituisci con l'ID reale
-  const btn = document.getElementById('play-yt-fullscreen');
-  const stage = document.getElementById('yt-stage');
+(function () {
+  const VIDEO_ID = 'https://youtu.be/9FMmrGPJEIM';
+  const btnOpen = document.getElementById('apri-video');
+  const btnClose = document.getElementById('chiudi-video');
+  const box = document.getElementById('yt-box');
+  const iframe = document.getElementById('yt-iframe');
 
-  let ytPlayer = null;
-  let apiReady = false;
-  let pendingPlay = false;
-
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
-
-  window.onYouTubeIframeAPIReady = function () {
-    apiReady = true;
-    ytPlayer = new YT.Player('yt-player', {
-      videoId: 'https://youtu.be/9FMmrGPJEIM',
-      playerVars: {
-        autoplay: 0,
-        playsinline: 1,
-        rel: 0
-      },
-      events: {
-        onReady: () => {
-          if (pendingPlay) {
-            pendingPlay = false;
-            startPlayback();
-          }
-        }
-      }
-    });
-  };
-
-  function startPlayback() {
-    if (!ytPlayer) return;
-    ytPlayer.playVideo();
-    // Se il browser blocca l'autoplay con audio, riprova mutato
-    setTimeout(() => {
-      if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
-        ytPlayer.mute();
-        ytPlayer.playVideo();
-      }
-    }, 400);
+  function chiudiVideo() {
+    iframe.src = '';
+    box.style.display = 'none';
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
   }
 
-  btn.addEventListener('click', async () => {
-    stage.style.display = 'block';
+  btnOpen.addEventListener('click', function () {
+    box.style.display = 'block';
+    iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?autoplay=1&playsinline=1&rel=0';
 
-    try {
-      if (stage.requestFullscreen) {
-        await stage.requestFullscreen();
-      } else if (stage.webkitRequestFullscreen) {
-        stage.webkitRequestFullscreen();
-      }
-    } catch (_) {}
-
-    if (apiReady && ytPlayer && ytPlayer.playVideo) {
-      startPlayback();
-    } else {
-      pendingPlay = true;
+    const req = box.requestFullscreen || box.webkitRequestFullscreen || box.msRequestFullscreen;
+    if (req) {
+      try {
+        const res = req.call(box);
+        if (res && res.catch) res.catch(function () {});
+      } catch (e) {}
     }
   });
 
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) {
-      if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
-      stage.style.display = 'none';
-    }
-  });
+  btnClose.addEventListener('click', chiudiVideo);
+})();
 </script>
