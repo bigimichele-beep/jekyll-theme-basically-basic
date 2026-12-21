@@ -16,20 +16,53 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 <button id="play-yt-fullscreen" type="button">Guarda a schermo intero</button>
 
 <div id="yt-stage" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:#000; z-index:9999;">
-  <iframe
-    id="yt-frame"
-    style="width:100%; height:100%; border:0;"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
+  <div id="yt-player" style="width:100%; height:100%;"></div>
 </div>
 
 <script>
+  const VIDEO_ID = 'ID_VIDEO'; // Sostituisci con l'ID reale
   const btn = document.getElementById('play-yt-fullscreen');
   const stage = document.getElementById('yt-stage');
-  const frame = document.getElementById('yt-frame');
-  const videoId = 'https://youtu.be/9FMmrGPJEIM'; // Sostituisci con l'ID reale
+
+  let ytPlayer = null;
+  let apiReady = false;
+  let pendingPlay = false;
+
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    ytPlayer = new YT.Player('yt-player', {
+      videoId: VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: () => {
+          if (pendingPlay) {
+            pendingPlay = false;
+            startPlayback();
+          }
+        }
+      }
+    });
+  };
+
+  function startPlayback() {
+    if (!ytPlayer) return;
+    ytPlayer.playVideo();
+    // Se il browser blocca l'autoplay con audio, riprova mutato
+    setTimeout(() => {
+      if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+        ytPlayer.mute();
+        ytPlayer.playVideo();
+      }
+    }, 400);
+  }
 
   btn.addEventListener('click', async () => {
     stage.style.display = 'block';
@@ -42,14 +75,17 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
       }
     } catch (_) {}
 
-    // Imposta src dopo il cambio di stato e aggiungi mute=1 solo se il browser continua a bloccare l'audio
-    frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+    if (apiReady && ytPlayer && ytPlayer.playVideo) {
+      startPlayback();
+    } else {
+      pendingPlay = true;
+    }
   });
 
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement) {
+      if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
       stage.style.display = 'none';
-      frame.src = '';
     }
   });
 </script>
