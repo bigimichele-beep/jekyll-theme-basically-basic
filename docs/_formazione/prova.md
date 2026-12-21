@@ -28,7 +28,7 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
   const btn = document.getElementById('play-yt-fullscreen');
   const stage = document.getElementById('yt-stage');
   const frame = document.getElementById('yt-frame');
-  const videoId = 'ID_VIDEO';
+  const videoId = 'https://youtu.be/9FMmrGPJEIM';
 
   btn.addEventListener('click', async () => {
     frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
