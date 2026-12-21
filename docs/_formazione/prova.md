@@ -13,13 +13,42 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 [Presentazione del corso “Cittadini Attivi, Connessi e in Salute](https://youtu.be/9FMmrGPJEIM)
 
 
-<div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
+<button id="play-yt-fullscreen" type="button">Guarda a schermo intero</button>
+
+<div id="yt-stage" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:#000; z-index:9999;">
   <iframe
-    src="https://www.youtube-nocookie.com/embed/https://youtu.be/9FMmrGPJEIM"
-    title="Titolo del video"
-    style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
+    id="yt-frame"
+    style="width:100%; height:100%; border:0;"
+    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
     allowfullscreen>
   </iframe>
 </div>
+
+<script>
+  const btn = document.getElementById('play-yt-fullscreen');
+  const stage = document.getElementById('yt-stage');
+  const frame = document.getElementById('yt-frame');
+  const videoId = 'ID_VIDEO';
+
+  btn.addEventListener('click', async () => {
+    frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    stage.style.display = 'block';
+
+    try {
+      if (stage.requestFullscreen) {
+        await stage.requestFullscreen();
+      } else if (stage.webkitRequestFullscreen) {
+        stage.webkitRequestFullscreen();
+      }
+    } catch (_) {
+      // Se il browser blocca il fullscreen, resta comunque visibile l'overlay 100vw x 100vh
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      stage.style.display = 'none';
+      frame.src = '';
+    }
+  });
+</script>
