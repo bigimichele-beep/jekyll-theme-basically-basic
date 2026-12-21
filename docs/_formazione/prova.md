@@ -19,7 +19,8 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
   <iframe
     id="yt-frame"
     style="width:100%; height:100%; border:0;"
-    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
     allowfullscreen>
   </iframe>
 </div>
@@ -28,10 +29,9 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
   const btn = document.getElementById('play-yt-fullscreen');
   const stage = document.getElementById('yt-stage');
   const frame = document.getElementById('yt-frame');
-  const videoId = 'https://youtu.be/9FMmrGPJEIM';
+  const videoId = 'https://youtu.be/9FMmrGPJEIM'; // Sostituisci con l'ID reale
 
   btn.addEventListener('click', async () => {
-    frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
     stage.style.display = 'block';
 
     try {
@@ -40,9 +40,10 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
       } else if (stage.webkitRequestFullscreen) {
         stage.webkitRequestFullscreen();
       }
-    } catch (_) {
-      // Se il browser blocca il fullscreen, resta comunque visibile l'overlay 100vw x 100vh
-    }
+    } catch (_) {}
+
+    // Imposta src dopo il cambio di stato e aggiungi mute=1 solo se il browser continua a bloccare l'audio
+    frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
   });
 
   document.addEventListener('fullscreenchange', () => {
