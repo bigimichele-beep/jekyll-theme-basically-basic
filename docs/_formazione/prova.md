@@ -51,10 +51,10 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 
     // Usa youtube.com (più compatibile di youtube-nocookie su alcuni video non in elenco)
     iframe.src =
-      'https://www.youtube.com/embed/' +
-      VIDEO_ID +
-      '?autoplay=1&playsinline=1&rel=0' +
-      origin;
+  'https://www.youtube-nocookie.com/embed/' +
+  VIDEO_ID +
+  '?autoplay=1&playsinline=1&rel=0' +
+  origin;
 
     const req = box.requestFullscreen || box.webkitRequestFullscreen || box.msRequestFullscreen;
     if (req) {
