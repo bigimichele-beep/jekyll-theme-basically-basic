@@ -10,10 +10,10 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 
 ## Video
 
-[Presentazione del corso “Cittadini Attivi, Connessi e in Salute](https://youtu.be/9FMmrGPJEIM)
+[Presentazione del corso “Cittadini Attivi, Connessi e in Salute](https://youtube/9FMmrGPJEIM?autoplay=1)
 
 
-<a href="#" id="apri-overlay" data-video-id="https://youtu.be/9FMmrGPJEIM">
+<a href="#" id="apri-overlay" data-video-id="https://youtube.com/embed/9FMmrGPJEIM">
   Guarda il video in sovraimpressione
 </a>
 
