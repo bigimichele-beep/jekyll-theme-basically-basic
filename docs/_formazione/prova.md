@@ -13,7 +13,7 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 [Presentazione del corso “Cittadini Attivi, Connessi e in Salute](https://youtu.be/9FMmrGPJEIM)
 
 
-<button id="apri-video" type="button">Guarda a schermo intero</button>
+<button id="apri-non-in-elenco" type="button">Guarda video (non in elenco)</button>
 
 <div id="yt-box" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:#000; z-index:99999;">
   <button id="chiudi-video" type="button" style="position:fixed; top:16px; right:16px; z-index:100000; padding:10px 14px;">Chiudi</button>
@@ -29,8 +29,8 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 
 <script>
 (function () {
-  const VIDEO_ID = 'https://www.youtube.com/watch?v=BNm-cYC3PVk&list=RDBNm-cYC3PVk&start_radio=1';
-  const btnOpen = document.getElementById('apri-video');
+  const VIDEO_ID = 'https://youtu.be/9FMmrGPJEIM'; // Sostituisci con l'ID reale
+  const btnOpen = document.getElementById('apri-non-in-elenco');
   const btnClose = document.getElementById('chiudi-video');
   const box = document.getElementById('yt-box');
   const iframe = document.getElementById('yt-iframe');
@@ -45,7 +45,16 @@ Presentazione del corso “Cittadini Attivi, Connessi e in Salute”.
 
   btnOpen.addEventListener('click', function () {
     box.style.display = 'block';
-    iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?autoplay=1&playsinline=1&rel=0';
+    const origin = (window.location.origin && window.location.origin !== 'null')
+      ? '&origin=' + encodeURIComponent(window.location.origin)
+      : '';
+
+    // Usa youtube.com (più compatibile di youtube-nocookie su alcuni video non in elenco)
+    iframe.src =
+      'https://www.youtube.com/embed/' +
+      VIDEO_ID +
+      '?autoplay=1&playsinline=1&rel=0' +
+      origin;
 
     const req = box.requestFullscreen || box.webkitRequestFullscreen || box.msRequestFullscreen;
     if (req) {
